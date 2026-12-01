@@ -1,0 +1,157 @@
+{
+  "products": [
+    {
+      "name": "Болт высокопрочный М12х60 ГОСТ 7798-70",
+      "description": "Стальной шестигранный болт класса прочности 8.8 с цинковым покрытием для ответственных узлов.",
+      "image_url": "https://example.com"
+    },
+    {
+      "name": "Втулка бронзовая направляющая 30х40х50",
+      "description": "Антифрикционная втулка скольжения из оловянной бронзы БрОЦС 5-5-5 для промышленных прессов.",
+      "image_url": "https://example.com"
+    },
+    {
+      "name": "Шестерня цилиндрическая прямозубая Z=42",
+      "description": "Зубчатое колесо из легированной стали 40Х с индукционной закалкой зубьев.",
+      "image_url": "https://example.com"
+    },
+    {
+      "name": "Фланец стальной плоский Ду100 Ру16",
+      "description": "Приварной монтажный фланец из стали Ст3сп для соединения трубопроводной арматуры.",
+      "image_url": "https://example.com"
+    },
+    {
+      "name": "Вал приводной шлицевой L=450 мм",
+      "description": "Прецизионный шлифованный вал из стали 45 с термической обработкой и шпоночным пазом.",
+      "image_url": "https://example.com"
+    }
+  ],
+  "workshops": [
+    {
+      "name": "Токарно-фрезерный цех"
+    },
+    {
+      "name": "Металлоформовочный цех"
+    },
+    {
+      "name": "Цех термообработки и гальваники"
+    },
+    {
+      "name": "Литейный цех"
+    }
+  ],
+  "remains": [
+    {
+      "product_id": 1,
+      "workshop_id": 3,
+      "quantity": 1500,
+      "reserved_quantity": 0
+    },
+    {
+      "product_id": 2,
+      "workshop_id": 1,
+      "quantity": 240,
+      "reserved_quantity": 0
+    },
+    {
+      "product_id": 3,
+      "workshop_id": 1,
+      "quantity": 85,
+      "reserved_quantity": 0
+    },
+    {
+      "product_id": 4,
+      "workshop_id": 2,
+      "quantity": 180,
+      "reserved_quantity": 0
+    },
+    {
+      "product_id": 5,
+      "workshop_id": 3,
+      "quantity": 60,
+      "reserved_quantity": 0
+    },
+    {
+      "product_id": 2,
+      "workshop_id": 4,
+      "quantity": 310,
+      "reserved_quantity": 0
+    }
+  ],
+  "orders": [
+    {
+      "buy_or_sell": "BUY",
+      "product_id": 1,
+      "workshop_id": 1,
+      "workshop_id_kontr": 3,
+      "status": "ACTIVE",
+      "quantity": 300
+    },
+    {
+      "buy_or_sell": "SELL",
+      "product_id": 2,
+      "workshop_id": 1,
+      "workshop_id_kontr": 2,
+      "status": "ACTIVE",
+      "quantity": 40
+    },
+    {
+      "buy_or_sell": "BUY",
+      "product_id": 3,
+      "workshop_id": 2,
+      "workshop_id_kontr": 1,
+      "status": "ACTIVE",
+      "quantity": 15
+    },
+    {
+      "buy_or_sell": "SELL",
+      "product_id": 4,
+      "workshop_id": 2,
+      "workshop_id_kontr": 4,
+      "status": "ACTIVE",
+      "quantity": 25
+    },
+    {
+      "buy_or_sell": "BUY",
+      "product_id": 5,
+      "workshop_id": 1,
+      "workshop_id_kontr": 3,
+      "status": "ACTIVE",
+      "quantity": 10
+    },
+    {
+      "buy_or_sell": "SELL",
+      "product_id": 4,
+      "workshop_id": 2,
+      "workshop_id_kontr": 3,
+      "status": "ACTIVE",
+      "quantity": 50
+    }
+  ],
+  "users": [
+    {
+      "email": "a.smirnov@zavod-prom.ru",
+      "login": "smirnov_alex",
+      "hashed_password": "alexmakedonskiy",
+      "workshop_id": 1
+    },
+    {
+      "email": "e.kuznetsova@zavod-prom.ru",
+      "login": "kuznetsova_elena",
+      "hashed_password": "ElenaPrimudraya",
+      "workshop_id": 2
+    },
+    {
+      "email": "d.volkov@zavod-prom.ru",
+      "login": "volkov_dmitry",
+      "hashed_password": "Volchok123",
+      "workshop_id": 3
+    },
+    {
+      "email": "admin@zavod-prom.ru",
+      "login": "admin",
+      "hashed_password": "admin",
+      "workshop_id": 4
+    }
+  ]
+}
