@@ -11,13 +11,7 @@ from app.database.connect import Base
 ModelType = TypeVar("ModelType", bound=Base)  # Объявляем переменную типа (TypeVar).
 
 
-# Она означает Сюда можно подставить любой класс, унаследованный от Base
-# 'ModelType' название заглушка
 class BaseDao(ABC, Generic[ModelType]):
-    # ABC - делает класс абстрактным
-    # Generic[currentclass] превращает класс в класс шаблон
-    # в квадратных скобках указываем класс который наследует BaseDao
-    # Generic[currentclass] - подставляя конкретный класс мы заменяем все ModelType в нашем будущем классе который наследуется от BaseDao
 
     model: type[ModelType]  # подсказка какого типа обьект будет лежать в model
 
@@ -25,15 +19,6 @@ class BaseDao(ABC, Generic[ModelType]):
 
     def __init__(self, db: AsyncSession) -> None:
         self.session = db  # получаем готовую сессию в нашу переменную
-
-    # async def __aenter__(self):  # автоматом срабатывает когда слева от него async with
-    #     await self.session.__aenter__()  # вызов встроенного метода из библиотеки sqlalchemy которая открывает транзакцию
-    #     return self  # возращаем наш обьект в нем находится сессия
-    #
-    # async def __aexit__(
-    #         self, exc_type, exc_val, exc_tb
-    # ) -> None:  # срабатывает когда блок async with заканчивается
-    #     await self.session.__aexit__(exc_type, exc_val, exc_tb)
 
     async def get_id(
         self,

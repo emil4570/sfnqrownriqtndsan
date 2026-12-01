@@ -1,76 +1,62 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import LoginView from '../views/LoginView.vue'
-import ProductDetail from '@/views/ProductDetail.vue'
-import WorkshopView from '@/views/WorkshopView.vue'
-import SellView from '../views/SellView.vue'
-import BuyView from '../views/BuyView.vue'
-import OrdersView from '../views/OrdersView.vue'
-import { useAuthStore } from '../stores/auth'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
-      name: 'home',
-      redirect: '/workshops',
+      name: 'dashboard',
+      component: () => import('@/views/DashboardView.vue'),
+      meta: { title: 'Главная' },
     },
     {
-      path: '/login',
-      name: 'login',
-      component: LoginView,
+      path: '/patients',
+      name: 'patients',
+      component: () => import('@/views/PatientsView.vue'),
+      meta: { title: 'Пациенты' },
     },
     {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      path: '/patients/:id',
+      name: 'patient-detail',
+      component: () => import('@/views/PatientDetailView.vue'),
+      meta: { title: 'Пациент' },
     },
     {
-      path: '/product/:id',
-      name: 'product-detail',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: ProductDetail,
+      path: '/doctors',
+      name: 'doctors',
+      component: () => import('@/views/DoctorsView.vue'),
+      meta: { title: 'Врачи' },
     },
     {
-      path: '/workshops',
-      name: 'workshops',
-      component: WorkshopView,
+      path: '/doctors/:id',
+      name: 'doctor-detail',
+      component: () => import('@/views/DoctorDetailView.vue'),
+      meta: { title: 'Врач' },
     },
     {
-      path: '/sell/:id', // :id - это динамический параметр (ID товара)
-      name: 'sell',
-      component: SellView,
+      path: '/services',
+      name: 'services',
+      component: () => import('@/views/ServicesView.vue'),
+      meta: { title: 'Услуги' },
     },
     {
-      path: '/buy/:id',
-      name: 'buy',
-      component: BuyView,
+      path: '/appointments',
+      name: 'appointments',
+      component: () => import('@/views/AppointmentsView.vue'),
+      meta: { title: 'Записи' },
     },
     {
-      path: '/orders',
-      name: 'orders',
-      component: OrdersView,
+      path: '/schedule',
+      name: 'schedule',
+      component: () => import('@/views/ScheduleView.vue'),
+      meta: { title: 'Расписание' },
     },
   ],
 })
 
-// ВРЕМЕННО ОТКЛЮЧАЕМ ПРОВЕРКУ
-
-router.beforeEach((to, from) => {
-  const authStore = useAuthStore()
-
-  if (to.name !== 'login' && !authStore.token) {
-    return '/login'
-  } else if (to.name === 'login' && authStore.token) {
-    return '/'
-  } else {
-    return
-  }
+router.afterEach((to) => {
+  const title = to.meta.title as string | undefined
+  document.title = title ? `${title} — АИС «Стоматология»` : 'АИС «Стоматология»'
 })
 
 export default router
